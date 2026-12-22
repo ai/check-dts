@@ -1,14 +1,6 @@
 import { readFileSync } from 'node:fs'
-import { API } from 'typescript/unstable/async'
-
-function overlayFs(configPath, configText) {
-  return {
-    readFile(name) {
-      if (name === configPath) return configText
-      return undefined
-    }
-  }
-}
+import { API } from 'typescript/async'
+import { createFileSystemLayer } from 'typescript/fs'
 
 export async function parseConfig(cwd, configFileName) {
   let api = new API({ cwd })
@@ -21,9 +13,12 @@ export async function parseConfig(cwd, configFileName) {
 }
 
 export async function createProgram(cwd, configPath, configText) {
-  let api = new API({ cwd, fs: overlayFs(configPath, configText) })
+  let api = new API({ cwd })
   try {
-    let snapshot = await api.updateSnapshot({ openProjects: [configPath] })
+    let snapshot = await api.createSnapshot({
+      fileSystem: createFileSystemLayer([[configPath, configText]]),
+      openProjects: [configPath]
+    })
     let program = snapshot.getProjects()[0].program
 
     let diagnostics = [
