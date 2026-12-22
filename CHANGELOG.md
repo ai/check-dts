@@ -2,6 +2,10 @@
 
 This project adheres to [Semantic Versioning](http://semver.org/).
 
+## 2.0.2
+
+- Moved to TypeScript 7.1.
+
 ## 2.0.1
 
 - Reduced dependencies.
