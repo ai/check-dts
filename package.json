@@ -28,14 +28,13 @@
     "nanospinner": "^1.2.2"
   },
   "devDependencies": {
-    "@logux/oxc-configs": "^1.0.0",
-    "@vitest/coverage-v8": "^4.1.10",
-    "actions-up": "^1.16.0",
+    "@logux/oxc-configs": "^1.2.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "eslint-plugin-prefer-let": "^4.2.2",
-    "oxlint": "^1.76.0",
-    "oxlint-tsgolint": "^7.0.2001",
-    "typescript": "^7.0.2",
-    "vitest": "^4.1.10"
+    "oxlint": "^1.99.0",
+    "oxlint-tsgolint": "^7.1.2000",
+    "typescript": "7.0.2",
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "typescript": ">=7.0.0"
